@@ -20,8 +20,8 @@ describe("chainLinks", () => {
   });
 
   it("links a topic to its HashScan page on testnet", () => {
-    expect(hashscanTopicUrl("0.0.11400670")).toBe(
-      "https://hashscan.io/testnet/topic/0.0.11400670",
+    expect(hashscanTopicUrl("0.0.11732259")).toBe(
+      "https://hashscan.io/testnet/topic/0.0.11732259",
     );
   });
 

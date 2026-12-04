@@ -28,8 +28,8 @@ describe("chain settings (#123)", () => {
   it("has the testnet tokens, topics and Treasury as defaults", () => {
     expect(UMINA_TOKEN_ID).toBe("0.0.11400486");
     expect(ACHALA_TOKEN_ID).toBe("0.0.11400589");
-    expect(PROVENANCE_TOPIC_ID).toBe("0.0.11400670");
-    expect(DISPLAY_TOPIC_ID).toBe("0.0.11400772");
+    expect(PROVENANCE_TOPIC_ID).toBe("0.0.11732259");
+    expect(DISPLAY_TOPIC_ID).toBe("0.0.11732294");
     expect(TREASURY_ACCOUNT_ID).toBe("0.0.4631334");
   });
 });

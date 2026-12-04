@@ -35,8 +35,8 @@ export const UMINA_TOKEN_ID = env.VITE_UMINA_TOKEN_ID || "0.0.11400486";
 export const ACHALA_TOKEN_ID = env.VITE_ACHALA_TOKEN_ID || "0.0.11400589";
 
 /** The HCS topics: provenance events (MINT, SALE, …) and display events (LISTED, …). */
-export const PROVENANCE_TOPIC_ID = env.VITE_PROVENANCE_TOPIC_ID || "0.0.11400670";
-export const DISPLAY_TOPIC_ID = env.VITE_DISPLAY_TOPIC_ID || "0.0.11400772";
+export const PROVENANCE_TOPIC_ID = env.VITE_PROVENANCE_TOPIC_ID || "0.0.11732259";
+export const DISPLAY_TOPIC_ID = env.VITE_DISPLAY_TOPIC_ID || "0.0.11732294";
 
 /** UA's Treasury account: it holds the NFTs UA sells and is the only seller. */
 export const TREASURY_ACCOUNT_ID = env.VITE_TREASURY_ACCOUNT_ID || "0.0.4631334";
