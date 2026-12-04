@@ -12,7 +12,9 @@
 .thumb {
   height: 140px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #efe7ff, #f7f3fb);
+  /* Transparent: the stone photos sit on the card color, so a theme only changes --card; the hairline keeps the box visible (#141). */
+  background: transparent;
+  border: 1px solid #eee;
   display: flex;
   align-items: center;
   justify-content: center;

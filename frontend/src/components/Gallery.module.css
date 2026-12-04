@@ -39,9 +39,10 @@
   width: 64px;
   height: 64px;
   padding: 2px;
-  border: 2px solid transparent;
+  border: 2px solid #eee;
   border-radius: 6px;
-  background: #f7f3fb;
+  /* Transparent, as on the cards: the photos sit on the theme color (#141). */
+  background: transparent;
   cursor: pointer;
 }
 
