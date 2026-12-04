@@ -202,7 +202,7 @@ export default function WalletTest(): JSX.Element {
                 setResult(null);
                 const s = await prepareSale(token, Number(serial), account!.accountId);
                 setSale(s);
-                note(`✓ prepared ${s.stoneId} at ${s.price.amount} ${s.price.currency} (${s.transactionId}), valid until ${new Date(s.expiresAt).toLocaleTimeString()}`);
+                note(`✓ prepared ${s.itemId} at ${s.price.amount} ${s.price.currency} (${s.transactionId}), valid until ${new Date(s.expiresAt).toLocaleTimeString()}`);
               })
             }
           >
@@ -211,7 +211,7 @@ export default function WalletTest(): JSX.Element {
         </div>
         {sale && (
           <p>
-            {sale.stoneId}, {sale.price.amount} {sale.price.currency}, moves {sale.nfts.join(", ")}.{" "}
+            {sale.itemId}, {sale.price.amount} {sale.price.currency}, moves {sale.nfts.join(", ")}.{" "}
             {secondsLeft > 0 ? `${secondsLeft} s left to sign and submit.` : <b>Expired: prepare again.</b>}
           </p>
         )}
@@ -265,10 +265,10 @@ export default function WalletTest(): JSX.Element {
           style={{ ...button, fontWeight: "bold" }}
           disabled={busy || !signed || !sale || secondsLeft <= 0 || !!result}
           onClick={() =>
-            step(`submit ${sale!.stoneId}`, async () => {
+            step(`submit ${sale!.itemId}`, async () => {
               const r = await submitSale(sale!.saleId, signed!);
               setResult(r);
-              note(`✓ ${r.status}: ${r.stoneId} (${r.nfts.join(", ")}), ${r.transactionId}`);
+              note(`✓ ${r.status}: ${r.itemId} (${r.nfts.join(", ")}), ${r.transactionId}`);
             })
           }
         >

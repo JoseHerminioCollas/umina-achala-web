@@ -11,9 +11,9 @@ export interface PreparedSale {
   /** The frozen transaction in base64, signed by UA and the Treasury. */
   transaction: string;
   transactionId: string;
-  stoneId: string;
+  itemId: string;
   price: { amount: string; currency: "HBAR" };
-  /** "<token>/<serial>" of every NFT that moves (an Achala with its stones). */
+  /** "<token>/<serial>" of the NFT that moves: one, an Achala carries its stones (#144). */
   nfts: string[];
   /** When the transaction stops being valid (about two minutes). */
   expiresAt: string;
@@ -22,7 +22,7 @@ export interface PreparedSale {
 export interface SaleResult {
   status: string;
   transactionId: string;
-  stoneId: string;
+  itemId: string;
   nfts: string[];
 }
 

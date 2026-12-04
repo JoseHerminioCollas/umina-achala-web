@@ -1,7 +1,18 @@
 // src/components/StoneModal.tsx
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { CatalogItem, Media } from "../types/catalog";
-import { attribute, complianceEvent, documents, formatPrice, model, photos, title } from "../utils/item";
+import {
+  complianceEvent,
+  documents,
+  formatPrice,
+  imageUrl,
+  model,
+  mountingMaterials,
+  photos,
+  stones,
+  stoneWeight,
+  title,
+} from "../utils/item";
 import Gallery from "./Gallery";
 import styles from "./StoneModal.module.css";
 import { useTranslation } from "react-i18next";
@@ -18,6 +29,8 @@ interface StoneModalProps {
 
 // shown as the heading, or not at all
 const HIDDEN_TRAITS = ["HS Code", "Stone Type", "Piece Type"];
+// an Achala's: shown from its mounting materials and its stones (#144)
+const ACHALA_TRAITS = ["Mounting", "Stones"];
 
 const ExternalIcon = () => (
   <svg className={styles.icon} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -91,8 +104,11 @@ const StoneModal: React.FC<StoneModalProps> = ({ open, setOpen, onBuy, media }) 
   // the item's own compliance record; the whole topic when it has none
   const compliance = complianceEvent(open);
   const topic = open.metadata.properties.hcs_compliance_topic;
-  // the item's own PDFs, in metadata order (#132); not an Achala's stones' PDFs
+  // the item's own PDFs, in metadata order (#132); each stone of an Achala lists its own
   const pdfs = documents(open, media).filter((d) => d.type === "application/pdf");
+  const hidden = open.kind === "achala" ? [...HIDDEN_TRAITS, ...ACHALA_TRAITS] : HIDDEN_TRAITS;
+  const mounting = mountingMaterials(open);
+  const pieceStones = stones(open);
 
   const complianceUrl = compliance?.consensus_timestamp
     ? hashscanMessageUrl(compliance.consensus_timestamp)
@@ -126,10 +142,14 @@ const StoneModal: React.FC<StoneModalProps> = ({ open, setOpen, onBuy, media }) 
             </div>
             <div className={styles.attributeList}>
               <dl>
+                {mounting.length > 0 && (
+                  <div className={styles.traitType}>
+                    <dt>{t("modal.mounting")}</dt>
+                    <dd>{mounting.join("; ")}</dd>
+                  </div>
+                )}
                 {open.metadata.attributes
-                  .filter(
-                    (attr) => !HIDDEN_TRAITS.includes(attr.trait_type) && attr.value !== "",
-                  )
+                  .filter((attr) => !hidden.includes(attr.trait_type) && attr.value !== "")
                   .map((attr) => (
                     <div className={styles.traitType} key={attr.trait_type}>
                       <dt>{attr.trait_type}</dt>
@@ -155,24 +175,36 @@ const StoneModal: React.FC<StoneModalProps> = ({ open, setOpen, onBuy, media }) 
                 </ul>
               </section>
             )}
-            {open.kind === "achala" && (
+            {pieceStones.length > 0 && (
               <section className={`${styles.section} ${styles.stones}`}>
                 <h3>{t("modal.stonesInPiece")}</h3>
                 <ul>
-                  {open.stones.map((stone) => (
-                    <li key={stone.stone_id}>
-                      {title(stone)}
-                      {attribute(stone, "Weight") && <> · {attribute(stone, "Weight")}</>}
-                      {" · "}
-                      <NewTabLink
-                        href={hashscanNftUrl(stone.token_id, stone.serial)}
-                        describedBy={newTabId}
-                        className={styles.inlineLink}
-                      >
-                        {stone.stone_id}
-                      </NewTabLink>
-                    </li>
-                  ))}
+                  {pieceStones.map((stone, i) => {
+                    const weight = stoneWeight(stone);
+                    const stonePdfs = documents(stone, media).filter((d) => d.type === "application/pdf");
+                    return (
+                      <li key={`${stone.properties.umina_id}-${i}`} className={styles.stone}>
+                        <img src={imageUrl(stone, "thumb", media)} alt="" className={styles.stoneThumb} />
+                        <div>
+                          <p className={styles.stoneName}>
+                            {stone.name}
+                            {weight && <> · {weight}</>}
+                          </p>
+                          {stonePdfs.length > 0 && (
+                            <ul className={styles.stoneDocs}>
+                              {stonePdfs.map((doc, n) => (
+                                <li key={doc.uri}>
+                                  <NewTabLink href={doc.url} describedBy={newTabId} className={styles.inlineLink} pdf>
+                                    {doc.description || t("modal.documentN", { n: n + 1 })}
+                                  </NewTabLink>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             )}

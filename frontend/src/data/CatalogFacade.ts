@@ -24,22 +24,18 @@ export class CatalogFacade {
     return this.items.slice(0, count);
   }
 
-  /**
-   * The item with this stone_id. A stone mounted in an Achala is not listed
-   * alone, so its id finds the Achala it is mounted in.
-   */
-  findById(stoneId: string): CatalogItem | undefined {
-    return this.items.find(
-      (item) =>
-        item.stone_id === stoneId ||
-        (item.kind === "achala" && item.stones.some((s) => s.stone_id === stoneId)),
-    );
+  /** The item with this item_id, UMINA-… or ACHALA-…. */
+  findById(itemId: string): CatalogItem | undefined {
+    return this.items.find((item) => item.item_id === itemId);
   }
 }
 
+/** The catalog format the site reads: 2, where an Achala carries its stones (#144). */
+export const CATALOG_SCHEMA_VERSION = 2;
+
 /**
  * Fetches and checks catalog.json. Rejects when the file is missing or broken,
- * or was built for another network than the site's.
+ * is another schema version, or was built for another network than the site's.
  */
 export async function loadCatalog(
   url: string = CATALOG_URL,
@@ -49,8 +45,8 @@ export async function loadCatalog(
   const res = await fetchFn(url, { cache: "no-cache" });
   if (!res.ok) throw new Error(`Catalog: ${url} returned ${res.status}`);
   const catalog = (await res.json()) as Catalog;
-  if (catalog?.schema_version !== 1 || !Array.isArray(catalog.items)) {
-    throw new Error("Catalog: not a schema_version 1 catalog");
+  if (catalog?.schema_version !== CATALOG_SCHEMA_VERSION || !Array.isArray(catalog.items)) {
+    throw new Error(`Catalog: not a schema_version ${CATALOG_SCHEMA_VERSION} catalog`);
   }
   if (catalog.network !== NETWORK) {
     throw new Error(`Catalog: built for ${catalog.network}, the site is on ${NETWORK}`);

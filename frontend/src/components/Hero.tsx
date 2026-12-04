@@ -17,7 +17,7 @@ const Hero = () => {
   const media = state.status === "ready" ? state.catalog.media : undefined;
   // a sold item closes its detail view
   const { startBuy, unsold, dialog } = useBuying(media, (item) =>
-    setOpen((o) => (o?.stone_id === item.stone_id ? null : o)),
+    setOpen((o) => (o?.item_id === item.item_id ? null : o)),
   );
   // the home page shows no message while loading or on error: the marketplace does
   const featured = state.status === "ready" ? unsold(state.catalog.getFeatured(3)) : [];
@@ -32,7 +32,7 @@ const Hero = () => {
         {featured.length > 0 && (
           <div className={styles.heroGrid}>
             {featured.map((item) => (
-              <Card key={item.stone_id} item={item} onClick={setOpen} onBuy={startBuy} media={media} />
+              <Card key={item.item_id} item={item} onClick={setOpen} onBuy={startBuy} media={media} />
             ))}
           </div>
         )}

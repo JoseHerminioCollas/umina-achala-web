@@ -1,5 +1,7 @@
 // Test data: catalog.json as built from testnet on 2026-11-19
-// (umina-achala-chain#44): Umiña 15 (agate) and Achala 5 with Umiña 8 (gold).
+// (umina-achala-chain#44), converted by hand to schema_version 2 (#144) until
+// the testnet remint: Umiña 15 (agate), and Achala 5 carrying two stones in
+// its metadata, a gold nugget and a made-up group of 12 chrysocolla.
 import fixture from "./catalog.json";
 import { AchalaItem, Catalog, CatalogItem, UminaItem } from "../../frontend/src/types/catalog";
 
@@ -15,15 +17,15 @@ export function makeUmina(serial: number, type: string, cut?: string): UminaItem
       [{ trait_type: "Stone Type", value: type }],
       cut ? [{ trait_type: "Stone Cut", value: cut }] : [],
     );
-  const stoneId = `UMINA-2026-XX-${String(serial).padStart(2, "0")}`;
+  const itemId = `UMINA-2026-XX-${String(serial).padStart(2, "0")}`;
   return {
     ...umina,
-    stone_id: stoneId,
+    item_id: itemId,
     serial,
     metadata: {
       ...umina.metadata,
-      name: `${type} · ${stoneId}`,
-      properties: { ...umina.metadata.properties, stone_id: stoneId },
+      name: `${type} · ${itemId}`,
+      properties: { ...umina.metadata.properties, umina_id: itemId },
       attributes,
     },
   };

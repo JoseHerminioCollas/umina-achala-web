@@ -10,8 +10,8 @@ import { CatalogItem, Media } from "../types/catalog";
 const soldIds = new Set<string>();
 const listeners = new Set<() => void>();
 
-function markSold(stoneId: string): void {
-  soldIds.add(stoneId);
+function markSold(itemId: string): void {
+  soldIds.add(itemId);
   listeners.forEach((l) => l());
 }
 
@@ -33,7 +33,7 @@ export function useBuying(media: Media | undefined, onSold?: (item: CatalogItem)
 
   /** The items not sold during this visit; a new function after each sale, for useMemo. */
   const unsold = useCallback(
-    (items: CatalogItem[]) => items.filter((it) => !soldIds.has(it.stone_id)),
+    (items: CatalogItem[]) => items.filter((it) => !soldIds.has(it.item_id)),
     [version], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
@@ -43,7 +43,7 @@ export function useBuying(media: Media | undefined, onSold?: (item: CatalogItem)
       media={media}
       onClose={() => setBuying(null)}
       onSold={(item) => {
-        markSold(item.stone_id);
+        markSold(item.item_id);
         onSold?.(item);
       }}
     />

@@ -1,7 +1,7 @@
 // src/components/Card.tsx
 import React from "react";
 import { CatalogItem, Media } from "../types/catalog";
-import { attribute, formatPrice, imageUrl, model, stoneTypes, title } from "../utils/item";
+import { attribute, formatPrice, imageUrl, model, stoneNames, title } from "../utils/item";
 import styles from "./Card.module.css";
 import { useTranslation } from "react-i18next";
 
@@ -17,7 +17,8 @@ interface CardProps {
 const Card: React.FC<CardProps> = ({ item, onClick, onBuy, media }) => {
   const { t } = useTranslation();
   const cut = item.kind === "umina" ? attribute(item, "Stone Cut") : undefined;
-  const metal = item.kind === "achala" ? attribute(item, "Metal") : undefined;
+  // an Achala's mounting and stones, from its metadata (#144)
+  const mounting = item.kind === "achala" ? attribute(item, "Mounting") : undefined;
 
   return (
     <div className={styles.card}>
@@ -34,8 +35,8 @@ const Card: React.FC<CardProps> = ({ item, onClick, onBuy, media }) => {
         )}
         {item.kind === "achala" && (
           <p className={styles.detail}>
-            {metal && <>{metal} · </>}
-            <span className={styles.label}>{t("card.stones")}</span> {stoneTypes(item).join(", ")}
+            {mounting && <>{mounting} · </>}
+            <span className={styles.label}>{t("card.stones")}</span> {stoneNames(item).join(", ")}
           </p>
         )}
         <p className={styles.price}>{formatPrice(item.price)}</p>

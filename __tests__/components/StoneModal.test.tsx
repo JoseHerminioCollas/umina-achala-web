@@ -365,10 +365,11 @@ describe("StoneModal", () => {
       expect(screen.queryByRole("heading", { name: "Documents" })).not.toBeInTheDocument();
     });
 
-    it("has no section for an Achala without its own PDFs, though its stone has some", () => {
+    it("has no section for an Achala without its own PDFs; its stones' PDFs are listed with each stone", () => {
       render(<StoneModal open={achala} setOpen={jest.fn()} />);
       expect(screen.queryByRole("heading", { name: "Documents" })).not.toBeInTheDocument();
-      expect(screen.queryByRole("link", { name: RECEIPT })).not.toBeInTheDocument();
+      const list = screen.getByRole("heading", { name: "Stones in this piece" }).parentElement!;
+      expect(within(list).getAllByRole("link", { name: RECEIPT })).toHaveLength(2);
     });
 
     it("every link that opens a new tab looks the same and says so to screen readers", () => {
@@ -399,16 +400,30 @@ describe("StoneModal", () => {
     expect(screen.queryByText("Stones in this piece")).not.toBeInTheDocument();
   });
 
-  it("shows an Achala's piece type and lists its stones, each linked to its NFT", () => {
+  it("shows an Achala's piece type and lists the stones in its metadata, each with its photo, weight and PDFs (#144)", () => {
     render(<StoneModal open={achala} setOpen={jest.fn()} />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Pendant");
-    const list = screen.getByRole("heading", { name: "Stones in this piece" }).parentElement!;
-    const stone = achala.stones[0];
-    const item = within(list).getByRole("listitem");
-    expect(item).toHaveTextContent("Gold · 18.4 g");
-    expect(within(item).getByRole("link", { name: stone.stone_id })).toHaveAttribute(
-      "href",
-      `https://hashscan.io/testnet/token/${stone.token_id}/${stone.serial}`,
-    );
+    const list = screen.getByRole("heading", { name: "Stones in this piece" }).parentElement!.querySelector("ul")!;
+    const [gold, accents] = achala.metadata.properties.uminas;
+    const rows = Array.from(list.children) as HTMLElement[];
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("Gold · 18.4 g");
+    expect(rows[1]).toHaveTextContent("Chrysocolla × 12 · 1.8 carats");
+    expect(rows[0].querySelector("img")).toHaveAttribute("src", `https://gateway.pinata.cloud/ipfs/${gold.image.slice(7)}`);
+    expect(rows[1].querySelector("img")).toHaveAttribute("src", `https://gateway.pinata.cloud/ipfs/${accents.image.slice(7)}`);
+    expect(within(rows[0]).getAllByRole("link").map((a) => a.textContent)).toEqual([
+      "Store receipt (sample, fake)",
+      "Mining concession and extraction permit (sample, fake)",
+    ]);
+    // a stone of an Achala is not an NFT: no HashScan link of its own
+    expect(within(list).queryByRole("link", { name: gold.properties.umina_id })).not.toBeInTheDocument();
+  });
+
+  it("shows an Achala's mounting from its materials, and no Mounting or Stones attribute twice", () => {
+    render(<StoneModal open={achala} setOpen={jest.fn()} />);
+    const mounting = screen.getAllByText("Mounting");
+    expect(mounting).toHaveLength(1);
+    expect(mounting[0].nextSibling).toHaveTextContent("Waxed cotton cord");
+    expect(screen.queryByText("Gold, Chrysocolla × 12")).not.toBeInTheDocument();
   });
 });

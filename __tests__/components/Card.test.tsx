@@ -32,11 +32,11 @@ describe("Card", () => {
     expect(screen.queryByTitle("3D model")).not.toBeInTheDocument();
   });
 
-  it("shows an Achala's piece type, metal, stones and price", () => {
+  it("shows an Achala's piece type, mounting, stones and price", () => {
     render(<Card item={achala} onClick={jest.fn()} />);
     expect(screen.getByRole("heading", { name: "Pendant" })).toBeInTheDocument();
-    expect(screen.getByText(/Gold 22k/)).toBeInTheDocument();
-    expect(screen.getByText("Stones:")).toBeInTheDocument();
+    expect(screen.getByText(/Waxed cotton cord ·/)).toBeInTheDocument();
+    expect(screen.getByText("Stones:").parentElement).toHaveTextContent("Gold, Chrysocolla × 12");
     expect(screen.getByText("120 HBAR")).toBeInTheDocument();
   });
 

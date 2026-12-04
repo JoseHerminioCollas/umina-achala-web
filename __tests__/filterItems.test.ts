@@ -6,7 +6,7 @@ const gold = makeUmina(2, "Gold"); // no cut
 const quartz = makeUmina(3, "Quartz", "Step Cut");
 const items = [agate, gold, quartz, achala]; // achala: a gold pendant
 
-const ids = (filtered: typeof items) => filtered.map((i) => i.stone_id);
+const ids = (filtered: typeof items) => filtered.map((i) => i.item_id);
 const none = { kind: "", type: "", cut: "" } as const;
 
 describe("filterItems", () => {
@@ -40,7 +40,7 @@ describe("filterItems", () => {
 
 describe("filterOptions", () => {
   it("lists each stone type once, sorted, including an Achala's stones", () => {
-    expect(filterOptions([quartz, achala, agate]).types).toEqual(["Agate", "Gold", "Quartz"]);
+    expect(filterOptions([quartz, achala, agate]).types).toEqual(["Agate", "Chrysocolla", "Gold", "Quartz"]);
   });
 
   it("lists the Umiña cuts, with NO_CUT for a stone without one", () => {

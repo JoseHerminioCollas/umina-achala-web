@@ -32,27 +32,23 @@ export interface Price {
   listed_at: string;
 }
 
+/** One NFT for sale. An Achala's stones are in its metadata (properties.uminas, #144). */
 interface Nft<M> {
-  stone_id: string;
+  item_id: string; // UMINA-… or ACHALA-…, the umina_id or achala_id of its MINT
   token_id: string;
   serial: number;
   metadata_cid: string;
   metadata: M;
   events: CatalogEvent[];
+  price: Price;
 }
-
-/** An Umiña mounted in an Achala: sold with it, never listed alone. */
-export type MountedStone = Nft<UminaMetadata>;
 
 export interface UminaItem extends Nft<UminaMetadata> {
   kind: "umina";
-  price: Price;
 }
 
 export interface AchalaItem extends Nft<AchalaMetadata> {
   kind: "achala";
-  price: Price;
-  stones: MountedStone[];
 }
 
 export type CatalogItem = UminaItem | AchalaItem;
@@ -75,7 +71,7 @@ export interface MediaFile {
 export type Media = Record<string, MediaCopies | MediaFile>;
 
 export interface Catalog {
-  schema_version: 1;
+  schema_version: 2;
   network: "testnet" | "mainnet";
   built_at: string;
   source: CatalogSource;

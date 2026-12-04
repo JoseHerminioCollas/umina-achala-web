@@ -8,7 +8,7 @@ describe("CatalogFacade", () => {
   const facade = CatalogFacade.fromCatalog(catalog);
 
   it("getAll returns every item in the catalog's order", () => {
-    expect(facade.getAll().map((i) => i.stone_id)).toEqual(catalog.items.map((i) => i.stone_id));
+    expect(facade.getAll().map((i) => i.item_id)).toEqual(catalog.items.map((i) => i.item_id));
   });
 
   it("getFeatured returns the first 3 items by default, and honors the count", () => {
@@ -21,15 +21,14 @@ describe("CatalogFacade", () => {
     expect(many.getFeatured(10)).toHaveLength(5);
   });
 
-  it("findById finds an Umiña and an Achala by stone_id", () => {
-    expect(facade.findById(umina.stone_id)).toBe(umina);
-    expect(facade.findById(achala.stone_id)).toBe(achala);
+  it("findById finds an Umiña and an Achala by item_id", () => {
+    expect(facade.findById(umina.item_id)).toBe(umina);
+    expect(facade.findById(achala.item_id)).toBe(achala);
   });
 
-  it("findById finds the Achala a stone is mounted in", () => {
-    const mounted = achala.stones[0].stone_id;
-    expect(catalog.items.some((i) => i.stone_id === mounted)).toBe(false);
-    expect(facade.findById(mounted)).toBe(achala);
+  it("findById does not find a stone of an Achala: it is not an item (#144)", () => {
+    const inPiece = achala.metadata.properties.uminas[0].properties.umina_id;
+    expect(facade.findById(inPiece)).toBeUndefined();
   });
 
   it("media is the catalog's photo copies, or none for a catalog built without them", () => {
@@ -56,6 +55,8 @@ describe("loadCatalog", () => {
 
   it("rejects a file that is not a catalog", async () => {
     await expect(loadCatalog("x", response({ items: [] }))).rejects.toThrow("schema_version");
+    // a catalog from before #144, where an Achala's stones were NFTs of their own
+    await expect(loadCatalog("x", response({ ...catalog, schema_version: 1 }))).rejects.toThrow("not a schema_version 2 catalog");
     await expect(loadCatalog("x", response("<html>"))).rejects.toThrow("schema_version");
   });
 

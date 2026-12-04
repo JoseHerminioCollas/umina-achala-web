@@ -198,7 +198,7 @@ The commands run from `umina-achala-chain`, with `testnet/` linked to
 2. Return items from a test buyer. In HashPack, on the test buyer's account, open each
    NFT, choose **Send** and send it to the Treasury (`TREASURY_ACCOUNT_ID` in
    `frontend/src/config.ts`, now `0.0.4631334`). Only the sender signs. A piece of jewelry
-   goes back whole: the Achala and each stone in it, one NFT at a time. Then run `status`
+   is one NFT, the Achala, which carries its stones. Then run `status`
    (step 1): each returned item shows as `not listed`. List it again (step 4), even at the
    same price: a listing from before it left the Treasury no longer counts. Details in
    umina-achala-documents, `nft-transfers-and-sales.md`, "Returning an NFT to the Treasury
@@ -206,7 +206,7 @@ The commands run from `umina-achala-chain`, with `testnet/` linked to
 
 3. New stock: mint a form post from `umina-achala-testnet` that has not been minted yet.
    `displayEvent.js status` and the provenance topic show what has been; a post whose
-   `stone_id` already has a MINT is refused. First as a dry run:
+   `umina_id` or `achala_id` already has a MINT is refused. First as a dry run:
 
    ```
    NETWORK=testnet node src/mint/mintNFT.js --form testnet/<post>.json --dry-run
@@ -218,13 +218,12 @@ The commands run from `umina-achala-chain`, with `testnet/` linked to
    NETWORK=testnet node src/mint/mintNFT.js --form testnet/<post>.json
    ```
 
-   - **Jewelry:** mint its stones first, write their new serials into the Achala post
-     (`stones[].serial`), commit the post in `umina-achala-testnet`, then mint it with
-     `--token achala`. Its stones leave the catalog as single items once mounted.
-   - **Not stock:** `ammonite_a.json` (a fossil) and `achala_f.json` (a stone already
-     mounted) are refusal tests; the mint must refuse them.
-   - **Do not use `--force`** to mint a `stone_id` again: it makes a second live NFT for the
-     same stone.
+   - **Jewelry:** mint the Achala post with `--token achala`. Its stones are written in
+     full in the post (`uminas`) and go into the Achala's own metadata; they are not
+     Umiña NFTs and are not minted first.
+   - **Not stock:** `ammonite_a.json` (a fossil) is a refusal test; the mint must refuse it.
+   - **Do not use `--force`** to mint an `umina_id` or `achala_id` again: it makes a second
+     live NFT for the same item.
    - Record each mint in the testnet mint results table (umina-achala-chain#22).
 
 4. List each new item. Keep testnet prices under 10 HBAR: the faucet sends 10 test HBAR a

@@ -24,7 +24,7 @@ const Marketplace: React.FC = () => {
   const media = state.status === "ready" ? state.catalog.media : undefined;
   // a sold item is hidden at once and closes its detail view
   const { startBuy, unsold, dialog } = useBuying(media, (item) =>
-    setOpen((o) => (o?.stone_id === item.stone_id ? null : o)),
+    setOpen((o) => (o?.item_id === item.item_id ? null : o)),
   );
 
   const all = state.status === "ready" ? state.catalog.getAll() : [];
@@ -68,7 +68,7 @@ const Marketplace: React.FC = () => {
       ) : (
         <div className={styles.cards}>
           {pagedItems.map((it) => (
-            <Card key={it.stone_id} item={it} onClick={setOpen} onBuy={startBuy} media={media} />
+            <Card key={it.item_id} item={it} onClick={setOpen} onBuy={startBuy} media={media} />
           ))}
         </div>
       )}

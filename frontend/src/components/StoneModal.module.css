@@ -87,9 +87,39 @@
   font-size: 1rem;
 }
 
-.stones ul {
+/* an Achala's stones (#144): a photo, the name and weight, the stone's PDFs */
+.stones > ul {
+  list-style: none;
   margin: 0;
-  padding-left: 1.2em;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stone {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.stoneThumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.stoneName {
+  margin: 0 0 4px 0;
+}
+
+.stoneDocs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
 }
 
 /* links that open in a new tab (#132): one style, outlined; a solid button

@@ -35,7 +35,7 @@ const prepared = {
   saleId: "11111111-2222-3333-4444-555555555555",
   transaction: "dHg=",
   transactionId: TX_ID,
-  stoneId: umina.stone_id,
+  itemId: umina.item_id,
   price: { amount: "45", currency: "HBAR" },
   nfts: [`${umina.token_id}/${umina.serial}`],
 };
@@ -48,7 +48,7 @@ const fail = (status: number, code: string, extra: object = {}): Answer => ({
 });
 
 /** The sale backend: one answer for prepare, one for submit. */
-function mockSaleApi(prepare: Answer, submit: Answer = ok({ status: "SUCCESS", transactionId: TX_ID, stoneId: umina.stone_id, nfts: prepared.nfts })) {
+function mockSaleApi(prepare: Answer, submit: Answer = ok({ status: "SUCCESS", transactionId: TX_ID, itemId: umina.item_id, nfts: prepared.nfts })) {
   const fetchMock = jest.fn(async (url: string) => {
     const a = url.endsWith("/sale/prepare") ? prepare : submit;
     return { ok: a.status < 400, status: a.status, json: async () => a.body } as Response;
@@ -227,9 +227,11 @@ describe("BuyDialog", () => {
     expect(screen.getByRole("button", { name: "Connect wallet and pay 45 HBAR" })).toBeInTheDocument();
   });
 
-  it("says that an Achala's stones move with it", () => {
+  it("says that an Achala is one NFT that carries its stones (#144)", () => {
     const { load } = fakeWallet();
     renderDialog(load, achala);
-    expect(screen.getByText(/This piece includes 1 stone/)).toBeInTheDocument();
+    expect(
+      screen.getByText("This piece includes 13 stones, recorded in the piece's NFT: one NFT moves to your wallet."),
+    ).toBeInTheDocument();
   });
 });

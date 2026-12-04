@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Dialog from "./Dialog";
 import { CatalogItem, Media } from "../types/catalog";
-import { formatPrice, imageUrl, title } from "../utils/item";
+import { formatPrice, imageUrl, stoneCount, title } from "../utils/item";
 import { hashscanTransactionUrl } from "../utils/chainLinks";
 import { NETWORK } from "../config";
 import { ConnectCancelled, useWallet } from "../wallet/WalletContext";
@@ -109,14 +109,14 @@ const BuyDialog: React.FC<BuyDialogProps> = ({ item, media, onClose, onSold }) =
         <img src={imageUrl(item, "thumb", media)} alt="" className={styles.thumb} />
         <div>
           <p className={styles.name}>{name}</p>
-          <p className={styles.id}>{item.stone_id}</p>
+          <p className={styles.id}>{item.item_id}</p>
           <p className={styles.price}>{price}</p>
         </div>
       </div>
 
       {phase === "confirm" && (
         <>
-          {item.kind === "achala" && <p>{t("buy.achalaStones", { count: item.stones.length })}</p>}
+          {item.kind === "achala" && <p>{t("buy.achalaStones", { count: stoneCount(item) })}</p>}
           <p>{t("buy.intro", { price, network: NETWORK })}</p>
           {account && <p className={styles.muted}>{t("buy.payingFrom", { account: account.accountId })}</p>}
           {NETWORK === "testnet" && (
